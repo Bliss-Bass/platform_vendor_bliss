@@ -116,3 +116,9 @@ PRODUCT_PACKAGES += \
     LiveWallpapersPicker \
     VisualizationWallpapers \
     librs_jni
+
+# Customizations
+PRODUCT_PACKAGES += \
+    LineageNavigationBarNoHint \
+    NavigationBarMode2ButtonOverlay \
+    NavigationBarMode3ButtonOverlay
