@@ -10,7 +10,7 @@ ifneq ($(SIGNING_KEYS),)
 endif
 
 # Bliss Android version
-BLISS_VERSION_STATIC = 12.0
+BLISS_VERSION_STATIC = 12.1
 
 # Set Bliss Build Variant
 BLISS_BUILD_VARIANT ?= vanilla
@@ -39,17 +39,20 @@ else
     BLISS_BUILDTYPE := UNOFFICIAL
 endif
 
-ifeq ($(IS_GO_VERSION), true)
-BLISS_TYPE_NAME := Bliss-Go
+# See if RELEASE_OS_TITLE is defined, and if not, use the current title
+ifeq ($(RELEASE_OS_TITLE),)
+RELEASE_OS_TITLE := Bliss
 else
-BLISS_TYPE_NAME := Bliss
+RELEASE_OS_TITLE := $(RELEASE_OS_TITLE)
 endif
+
+BLISS_TYPE_NAME := $(RELEASE_OS_TITLE)$(BLISS_SPECIAL_VARIANT)
 
 # Set BLISS version
 ifdef BLISS_RELEASE
     BLISS_BUILD_ZIP := $(BLISS_TYPE_NAME)-v$(VERSION)
 else
-    BLISS_BUILD_ZIP := $(BLISS_TYPE_NAME)-v$(VERSION)-$(BLISS_BUILD)-$(BLISS_BUILDTYPE)$(BLISS_SPECIAL_VARIANT)-$(BLISS_BUILD_VARIANT)-$(shell date +%Y%m%d)
+    BLISS_BUILD_ZIP := $(BLISS_TYPE_NAME)-v$(VERSION)-$(BLISS_BUILD)-$(BLISS_BUILDTYPE)-$(BLISS_BUILD_VARIANT)-$(shell date +%Y%m%d%H)
 endif
 
 # Set Security Patch Level
