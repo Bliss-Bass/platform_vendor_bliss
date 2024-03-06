@@ -2,3 +2,4 @@ proprietary/*
 prebuilt/archive
 blissethernet/*
 config/watermark/*
+config/signing/*
