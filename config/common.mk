@@ -212,6 +212,12 @@ endif
 ifeq ($(BLISS_BUILD_VARIANT), foss)
 $(call inherit-product, vendor/foss/foss.mk)
 endif
+# We also make a minimal FOSS apps variant that only includes Neo-Store
+ifeq ($(BLISS_BUILD_VARIANT), vanilla)
+ifeq ("$(USE_FOSSAPPS)","true")
+$(call inherit-product, vendor/foss/foss.mk)
+endif
+endif
 
 # Go-gapps
 ifeq ($(BLISS_BUILD_VARIANT), goapps)
