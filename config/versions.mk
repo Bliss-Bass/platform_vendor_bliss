@@ -5,6 +5,20 @@ BLISS_VERSION_MINOR = 9
 BLISS_CODENAME = Arcadia
 #BLISS_VERSION_MAINTENANCE = Beta
 
+ifeq ($(BLISS_PRODUCTION_BUILD),true)
+# Flavor and signing
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.bliss.releasetype=RELEASE \
+
+SIGNING_KEYS := vendor/bliss/config/signing
+
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/bliss/config/signing/releasekey
+PRODUCT_OTA_PUBLIC_KEYS := vendor/bliss/config/signing/platform
+PRODUCT_EXTRA_RECOVERY_KEYS := vendor/bliss/config/signing/platform
+
+endif
+
 ifneq ($(SIGNING_KEYS),)
     PRODUCT_DEFAULT_DEV_CERTIFICATE := $(SIGNING_KEYS)/releasekey
 endif
