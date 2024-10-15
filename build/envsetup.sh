@@ -1090,6 +1090,8 @@ function blissify()
 
 source vendor/bass/bass_setup.sh
 
+bass_build_config
+
 # Override host metadata to make builds more reproducible and avoid leaking info
 export BUILD_USERNAME=nobody
 export BUILD_HOSTNAME=android-build
