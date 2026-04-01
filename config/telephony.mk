@@ -6,12 +6,20 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     apns-conf.xml
 
+ifneq ($(BLISS_SUPER_VANILLA),true)
+
 # Telephony packages
 PRODUCT_PACKAGES += \
     Stk \
     Contacts \
     Dialer \
     messaging
+
+endif
+
+# Telephony packages
+PRODUCT_PACKAGES += \
+    Stk
 
 # Default ringtone
 PRODUCT_PRODUCT_PROPERTIES += \
